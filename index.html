@@ -108,14 +108,14 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .clutch-hdr{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
 .clutch-title{font-family:'DM Mono',monospace;font-size:11px;color:var(--cur);font-weight:600}
 .clutch-body{padding:12px 14px}
-.egg-grid-hdr{display:grid;grid-template-columns:24px 1fr 92px 52px 34px;gap:6px;margin-bottom:6px}
+.egg-grid-hdr{display:grid;grid-template-columns:32px minmax(70px,1fr) minmax(76px,1fr) 64px 36px;gap:6px;margin-bottom:6px}
 .egg-grid-hdr span{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1px}
-.egg-row{display:grid;grid-template-columns:24px 1fr 92px 52px 34px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)}
+.egg-row{display:grid;grid-template-columns:32px minmax(70px,1fr) minmax(76px,1fr) 64px 36px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)}
 .egg-row:last-child{border-bottom:none}
 .egg-num{font-family:'DM Mono',monospace;color:var(--muted);font-size:11px}
-.egg-inp{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:11px;font-family:'DM Mono',monospace;padding:4px 6px;width:100%;outline:none}
+.egg-inp{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:11px;font-family:'DM Mono',monospace;padding:4px 6px;width:100%;min-width:0;box-sizing:border-box;outline:none}
 .egg-inp:focus{border-color:var(--cur)}
-.egg-sel{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:11px;font-family:'DM Mono',monospace;padding:4px 6px;width:100%;outline:none}
+.egg-sel{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:11px;font-family:'DM Mono',monospace;padding:4px 6px;width:100%;min-width:0;box-sizing:border-box;outline:none}
 .egg-sel option{background:#111}
 .egg-hatch{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)}
 .egg-hatch.fertile{color:var(--success)}.egg-hatch.hatched{color:var(--p3)}.egg-hatch.clear{color:var(--danger)}
@@ -232,11 +232,15 @@ select.finp option{background:#111}
   height:100%;
 }
 .app-main{
-  flex:1;overflow-y:auto;
+  flex:1 1 auto;overflow-y:auto;
   -webkit-overflow-scrolling:touch;
   height:100%;
   min-width:0;
+  width:100%;
 }
+/* Content must fill the main column — without this it collapses to content-width
+   and leaves a huge empty gap (the 188px squeeze bug). */
+.content{width:100%;box-sizing:border-box;}
 
 /* ── Vertical tab list (shared by both orientations) ── */
 .tabs{
@@ -326,7 +330,7 @@ select.finp option{background:#111}
   .bnav-icon{font-size:17px;}
   .content{padding:18px 32px 28px;max-width:none;margin:0;width:auto;}
   .stat-grid{grid-template-columns:repeat(4,1fr);}
-  .egg-grid-hdr,.egg-row{grid-template-columns:28px 1fr 130px 90px 36px;}
+  .egg-grid-hdr,.egg-row{grid-template-columns:36px minmax(90px,1fr) minmax(100px,1fr) 80px 38px;}
   .modal-bx{max-width:560px;}
 }
 
@@ -410,74 +414,74 @@ const DAY_NAMES=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const PHASES={
   1:{name:'Resting & Maintenance',icon:'🌿',dur:'4–6 Weeks',max:6,light:'10–11 hrs',accent:'#5fbf8a',
-    s:{Sat:{sf:'1 Heaping tbsp Plain Platform C Chop Base (No Breedmax/No Mung)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Baseline flush'},
+    s:{Sat:{sf:'1 tsp Dry Eggfood (maintenance — no fresh veg needed)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Baseline flush'},
        Sun:{sf:'No softfood — Digestive tract rest',sd:'3 tbsp Platform A + 1 tbsp Platform B (Red Millet)',wt:'Pure Water Only'},
        Mon:{sf:'No softfood — Digestive tract rest',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin + cuttlebone cover minerals & vitamins (free-choice daily)'},
        Tue:{sf:'No softfood — Digestive tract rest',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Kidney clearing run'},
-       Wed:{sf:'1 Heaping tbsp Plain Platform C Chop Base (No Breedmax/No Mung)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only'},
+       Wed:{sf:'1 tsp Dry Eggfood (maintenance — no fresh veg needed)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only'},
        Thu:{sf:'No softfood — Digestive tract rest',sd:'3 tbsp Platform A + 1 tbsp Platform B (Red Millet)',wt:'Pure Water Only'},
        Fri:{sf:'No softfood — Digestive tract rest',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Kidney clearing run'}}},
   2:{name:'Breeding Conditioning',icon:'🔥',dur:'3–4 Weeks',max:4,light:'14 hrs',accent:'#e8a84a',
-    s:{Sat:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Pure Water Only'},
+    s:{Sat:{sf:'1 tbsp Eggfood + grated fresh carrot + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Pure Water Only'},
        Sun:{sf:'No softfood — Hormone balancing',sd:'3 tbsp Platform A + 1x Whole White Millet Cluster',wt:'Pure Water Only'},
-       Mon:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Sprouted Mung (No Breedmax)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only'},
+       Mon:{sf:'1 tbsp Eggfood + grated fresh carrot + ½ tsp Sprouted Mung (No Breedmax)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only'},
        Tue:{sf:'No softfood — Prevent crop clutter',sd:'3 Level tbsp Platform A',wt:'Pure Water Only'},
-       Wed:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Pure Water Only'},
+       Wed:{sf:'1 tbsp Eggfood + grated fresh carrot + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Pure Water Only'},
        Thu:{sf:'No softfood — Hormone balancing',sd:'3 tbsp Platform A + 1x Whole White Millet Cluster',wt:'Pure Water Only'},
        Fri:{sf:'No softfood — Pre-clutch system clear',sd:'3 Level tbsp Platform A',wt:'Pure Water Only'}},
-    s2:{Sat:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Ornisol Sel E: Fertility maintenance dose. Flush at 12hr'},
-       Sun:{sf:'No softfood — Hormone balancing',sd:'3 tbsp Platform A + 1x Whole White Millet Cluster',wt:'Pure Water Only — Kidney flush after Ornisol'},
-       Mon:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Sprouted Mung (No Breedmax)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin + cuttlebone supply pre-lay calcium (free-choice)'},
+    s2:{Sat:{sf:'1 tbsp Eggfood + grated fresh carrot + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Sel-E: Fertility dose (Vit E + Selenium — drives fertility). Flush at 12hr'},
+       Sun:{sf:'No softfood — Hormone balancing',sd:'3 tbsp Platform A + 1x Whole White Millet Cluster',wt:'Pure Water Only — Kidney flush after Sel-E'},
+       Mon:{sf:'1 tbsp Eggfood + grated fresh carrot + ½ tsp Sprouted Mung (No Breedmax)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin + cuttlebone supply pre-lay calcium (free-choice)'},
        Tue:{sf:'No softfood — Prevent crop clutter',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Absorption & kidney rest day'},
-       Wed:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Ornisol Sel E: Second weekly E/Se dose. Flush at 12hr'},
+       Wed:{sf:'1 tbsp Eggfood + grated fresh carrot + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Sel-E: Second weekly fertility dose. Flush at 12hr'},
        Thu:{sf:'No softfood — Hormone balancing',sd:'3 tbsp Platform A + 1x Whole White Millet Cluster',wt:'Pure Water Only — Belvimin + cuttlebone supply pre-lay calcium (free-choice)'},
        Fri:{sf:'No softfood — Pre-clutch system clear',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Pre-weekend kidney flush'}}},
   3:{name:'Egg Laying',icon:'🥚',dur:'~1–2 Weeks (clutch)',max:2,light:'14 hrs',accent:'#d98ae0',
-    s:{Sat:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Liquid Calcium + D3: Active laying — guaranteed calcium delivery. Flush at 12hr'},
+    s:{Sat:{sf:'1 tbsp Eggfood + grated fresh carrot + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Liquid Calcium + D3: Active laying — guaranteed calcium delivery. Flush at 12hr'},
        Sun:{sf:'No softfood — Hen resting between eggs',sd:'3 tbsp Platform A + 1x Whole White Millet Cluster',wt:'Pure Water Only — Belvimin + cuttlebone always available'},
-       Mon:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — free-choice calcium covers between liquid doses'},
+       Mon:{sf:'1 tbsp Eggfood + grated fresh carrot + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — free-choice calcium covers between liquid doses'},
        Tue:{sf:'No softfood — Prevent crop clutter',sd:'3 Level tbsp Platform A',wt:'Liquid Calcium + D3: Mid-week laying support. Flush at 12hr'},
-       Wed:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin covers vitamins'},
+       Wed:{sf:'1 tbsp Eggfood + grated fresh carrot + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin covers vitamins'},
        Thu:{sf:'No softfood — Hen resting between eggs',sd:'3 tbsp Platform A + 1x Whole White Millet Cluster',wt:'Pure Water Only — cuttlebone + Belvimin free-choice'},
-       Fri:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Liquid Calcium + D3: Third weekly dose during active laying. Flush at 12hr'}}},
+       Fri:{sf:'1 tbsp Eggfood + grated fresh carrot + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Liquid Calcium + D3: Third weekly dose during active laying. Flush at 12hr'}}},
   4:{name:'Incubation',icon:'🥚',dur:'~18 Days',max:3,light:'14 hrs',accent:'#b07de8',
-    s:{Sat:{sf:'1 Heaping tbsp Plain Platform C (light — no Breedmax/Mung)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — sitting hen draws calcium from Belvimin + cuttlebone as needed'},
+    s:{Sat:{sf:'1 tsp Dry Eggfood (light — sitting hen)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — sitting hen draws calcium from Belvimin + cuttlebone as needed'},
        Sun:{sf:'No softfood — Sitting hen rest',sd:'3 tbsp Platform A + 1x Whole White Millet Cluster',wt:'Pure Water Only'},
-       Mon:{sf:'1 Heaping tbsp Plain Platform C (light)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Kidney rest'},
+       Mon:{sf:'1 tsp Dry Eggfood (light)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Kidney rest'},
        Tue:{sf:'No softfood — Sitting hen rest',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin + cuttlebone cover calcium (free-choice)'},
-       Wed:{sf:'1 Heaping tbsp Plain Platform C (light)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin covers parent vitamins (free-choice)'},
+       Wed:{sf:'1 tsp Dry Eggfood (light)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin covers parent vitamins (free-choice)'},
        Thu:{sf:'No softfood — Sitting hen rest',sd:'3 tbsp Platform A + 1x Whole White Millet Cluster',wt:'Pure Water Only'},
        Fri:{sf:'No softfood — Sitting hen rest',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — System flush'}}},
   5:{name:'Chick Rearing',icon:'🐣',dur:'5–6 Weeks',max:7,light:'14 hrs',accent:'#e064a0',
-    s:{Sat:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Breedmax + 1 Level tsp Sprouted Mung (↑ if >3 chicks)',sd:'3 Level tbsp Platform A (+1 tbsp if >3 chicks)',wt:'Pure Water Only — Belvimin + cuttlebone cover heavy chick-rearing calcium (free-choice). Top up Belvimin dish twice daily during peak feeding'},
+    s:{Sat:{sf:'1 tbsp Eggfood + grated fresh carrot + ½ tsp Breedmax + 1 tsp Sprouted Mung (↑ if >3 chicks)',sd:'3 Level tbsp Platform A (+1 tbsp if >3 chicks)',wt:'Pure Water Only — Belvimin + cuttlebone cover heavy chick-rearing calcium (free-choice). Top up Belvimin dish twice daily during peak feeding'},
        Sun:{sf:'No softfood — Digestive resting window',sd:'3 tbsp Platform A + 1x Whole White Millet Cluster',wt:'Pure Water Only'},
-       Mon:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Breedmax + 1 Level tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — ensure Belvimin dish is full (chicks need steady calcium)'},
+       Mon:{sf:'1 tbsp Eggfood + grated fresh carrot + ½ tsp Breedmax + 1 tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — ensure Belvimin dish is full (chicks need steady calcium)'},
        Tue:{sf:'No softfood — Digestive resting window',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Clear out cycle'},
-       Wed:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Breedmax + 1 Level tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin covers parent + chick vitamins (free-choice)'},
+       Wed:{sf:'1 tbsp Eggfood + grated fresh carrot + ½ tsp Breedmax + 1 tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin covers parent + chick vitamins (free-choice)'},
        Thu:{sf:'No softfood — Digestive resting window',sd:'3 tbsp Platform A + 1x Whole White Millet Cluster',wt:'Pure Water Only'},
-       Fri:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Breedmax + 1 Level tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — keep Belvimin + cuttlebone topped up'}}},
+       Fri:{sf:'1 tbsp Eggfood + grated fresh carrot + ½ tsp Breedmax + 1 tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — keep Belvimin + cuttlebone topped up'}}},
   6:{name:'Molting Protocol',icon:'🪶',dur:'6–8 Weeks',max:8,light:'10–11 hrs',accent:'#5aabdf',
-    s:{Sat:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Muta-Vit: 1 level measure per 250ml. Flush at 12hr'},
+    s:{Sat:{sf:'1 tbsp Dry Eggfood + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Muta-Vit: 1 level measure per 250ml. Flush at 12hr'},
        Sun:{sf:'No softfood — System rest cycle',sd:'3 tbsp Platform A + 1 tbsp Platform B (Red Millet)',wt:'Pure Water Only'},
        Mon:{sf:'No softfood — System rest cycle',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin + cuttlebone cover quill-growth calcium (free-choice)'},
        Tue:{sf:'No softfood — System rest cycle',sd:'3 Level tbsp Platform A',wt:'Pure Water Only'},
-       Wed:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Muta-Vit: Support active pinfeather splitting. Font clean at 12hr'},
+       Wed:{sf:'1 tbsp Dry Eggfood + ½ tsp Breedmax + ½ tsp Sprouted Mung',sd:'3 Level tbsp Platform A',wt:'Muta-Vit: Support active pinfeather splitting. Font clean at 12hr'},
        Thu:{sf:'No softfood — System rest cycle',sd:'3 tbsp Platform A + 1 tbsp Platform B (Red Millet)',wt:'Pure Water Only'},
        Fri:{sf:'No softfood — System rest cycle',sd:'3 Level tbsp Platform A',wt:'Pure Water Only'}}},
   7:{name:'Young Bird (Growth)',icon:'🐤',dur:'Until ~6–10 months',max:26,light:'10–11 hrs',accent:'#d4a72e',
-    s:{Sat:{sf:'1 Heaping tbsp Platform C Mash + ¼ tsp Breedmax (growth protein)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin + cuttlebone cover growth calcium (free-choice)'},
+    s:{Sat:{sf:'1 tbsp Dry Eggfood + ¼ tsp Breedmax (growth protein)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin + cuttlebone cover growth calcium (free-choice)'},
        Sun:{sf:'No softfood — Digestive rest',sd:'3 tbsp Platform A + 1x Whole White Millet Cluster',wt:'Pure Water Only'},
-       Mon:{sf:'1 Heaping tbsp Platform C Mash (no Breedmax)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin covers growth vitamins (free-choice)'},
+       Mon:{sf:'1 tbsp Dry Eggfood (no Breedmax)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin covers growth vitamins (free-choice)'},
        Tue:{sf:'No softfood — Digestive rest',sd:'3 Level tbsp Platform A',wt:'Pure Water Only'},
-       Wed:{sf:'1 Heaping tbsp Platform C Mash + ¼ tsp Breedmax (growth protein)',sd:'3 Level tbsp Platform A',wt:'Muta-Vit: Juvenile molt feather support. Flush at 12hr'},
+       Wed:{sf:'1 tbsp Dry Eggfood + ¼ tsp Breedmax (growth protein)',sd:'3 Level tbsp Platform A',wt:'Muta-Vit: Juvenile molt feather support. Flush at 12hr'},
        Thu:{sf:'No softfood — Digestive rest',sd:'3 tbsp Platform A + 1x Whole White Millet Cluster',wt:'Pure Water Only'},
        Fri:{sf:'No softfood — Digestive rest',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin + cuttlebone cover skeletal calcium (free-choice)'}}},
   8:{name:'Show Prep (Exhibition)',icon:'🏆',dur:'2–3 Weeks before show',max:3,light:'11–12 hrs',accent:'#c0a020',
-    s:{Sat:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Muta-Vit powder (feather sheen)',sd:'3 Level tbsp Platform A',wt:'Muta-Vit: Final feather conditioning. Flush at 12hr',extra:'🛁 Light mist bath AM · 🪧 Show-cage training 15 min'},
+    s:{Sat:{sf:'1 tbsp Dry Eggfood + ½ tsp Muta-Vit powder (feather sheen)',sd:'3 Level tbsp Platform A',wt:'Muta-Vit: Final feather conditioning. Flush at 12hr',extra:'🛁 Light mist bath AM · 🪧 Show-cage training 15 min'},
        Sun:{sf:'No softfood — Keep gut clean for transport',sd:'3 Level tbsp Platform A',wt:'Pure Water Only',extra:'🪧 Show-cage training 15 min · check spots/mask'},
-       Mon:{sf:'1 Heaping tbsp Platform C Mash (light)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin covers condition vitamins (free-choice)',extra:'🛁 Mist bath AM · 🪧 Show-cage training'},
+       Mon:{sf:'1 tbsp Dry Eggfood (light)',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — Belvimin covers condition vitamins (free-choice)',extra:'🛁 Mist bath AM · 🪧 Show-cage training'},
        Tue:{sf:'No softfood — Gut rest',sd:'3 Level tbsp Platform A',wt:'Pure Water Only',extra:'🪧 Show-cage training · flight time for tone'},
-       Wed:{sf:'1 Heaping tbsp Platform C Mash + ½ tsp Muta-Vit powder',sd:'3 Level tbsp Platform A',wt:'Muta-Vit: Feather sheen. Flush at 12hr',extra:'🛁 Mist bath AM · 🪧 Show-cage training'},
+       Wed:{sf:'1 tbsp Dry Eggfood + ½ tsp Muta-Vit powder',sd:'3 Level tbsp Platform A',wt:'Muta-Vit: Feather sheen. Flush at 12hr',extra:'🛁 Mist bath AM · 🪧 Show-cage training'},
        Thu:{sf:'No softfood — Keep clean pre-show',sd:'3 Level tbsp Platform A',wt:'Probiotic/Plain Water — settle gut for transport',extra:'🪧 Final show-cage practice · spot check'},
        Fri:{sf:'No softfood — Travel-light gut',sd:'3 Level tbsp Platform A',wt:'Pure Water Only — clean for transport',extra:'🚗 Pre-show: NO bath (let feather settle) · pack cage, water, seed'}}}
 };
@@ -485,10 +489,10 @@ const STOCK_ITEMS=[
   {key:'platform_a',name:'Platform A Seed Mix',unit:'kg',low:0.5},
   {key:'platform_b',name:'Platform B Red Millet',unit:'kg',low:0.2},
   {key:'breedmax',name:'Breedmax',unit:'g',low:50},
-  {key:'muta_vit',name:'Muta-Vit',unit:'g',low:30},
+  {key:'muta_vit',name:'Muta-Vit (moult/show only — NOT during breeding)',unit:'g',low:30},
   {key:'calcium_d3',name:'Liquid Calcium + D3 (laying backup)',unit:'ml',low:50},
-  {key:'ornisol',name:'Ornisol Sel E',unit:'ml',low:30},
-  {key:'multivit',name:'Multivitamin (rarely needed now)',unit:'ml',low:30},
+  {key:'selE',name:'Sel-E (Vit E + Selenium — fertility)',unit:'ml',low:30},
+  {key:'multivit',name:'Multivitamin (maintenance only — NOT during breeding)',unit:'ml',low:30},
   {key:'belvimin',name:'Beyers Belvimin (daily free-choice)',unit:'g',low:200},
   {key:'cuttlebone',name:'Cuttlebone',unit:'pcs',low:2},
   {key:'eggfood',name:'Commercial Eggfood',unit:'g',low:100},
@@ -866,8 +870,10 @@ function renderAll(){
       catch(tabErr){el('mainContent').innerHTML=`<div style="padding:20px;font-family:'DM Mono',monospace;font-size:12px;color:var(--danger)">Tab render error: ${tabErr.message}</div>`;}
     }
     // Apply tracker two-column layout based on ACTUAL measured width (bypasses
-    // CSS media-query quirks on tablets). Runs after content is in the DOM.
+    // CSS media-query quirks on tablets). Runs after content is in the DOM,
+    // with delayed retries so it measures the settled layout, not a collapsed one.
     requestAnimationFrame(applyTrackerColumns);
+    [120,350,700].forEach(ms=>setTimeout(applyTrackerColumns,ms));
   }catch(e){
     console.error('renderAll crash:',e.message,e.stack);
     toast('⚠ Render error: '+e.message.substring(0,60),'warn');
@@ -879,27 +885,32 @@ function renderAll(){
 // This is more reliable than CSS @media on tablets with odd device-pixel ratios.
 function applyTrackerColumns(){
   try{
+    // Force the main column + content to fill available width. THIS is the fix for
+    // the squeeze where content collapsed to ~188px leaving a huge empty gap.
+    const main=document.querySelector('.app-main');
+    const mcFix=document.getElementById('mainContent');
+    if(main){main.style.flex='1 1 auto';main.style.width='100%';main.style.minWidth='0';}
+    if(mcFix){mcFix.style.width='100%';mcFix.style.boxSizing='border-box';}
     const cols=document.querySelector('.tracker-cols');
     if(!cols)return;
     const week=cols.querySelector('.tracker-week');
     const side=cols.querySelector('.tracker-side');
     if(!week||!side)return;
-    // Measure the real available width of the columns container
-    let avail=cols.clientWidth||cols.getBoundingClientRect().width||0;
-    // Fallback: if measurement failed (0), use the main content area or window
-    if(!avail){
-      const mc=document.getElementById('mainContent');
-      avail=(mc&&mc.clientWidth)||window.innerWidth||0;
-    }
-    // Threshold 560px: even a narrowed content area in landscape clears this,
-    // while portrait phones/tablets (~600px content or less) may stack.
-    // Side panel sized to fit: scales down on tighter screens.
+    // Measure the MAIN CONTENT area width — more stable than the flex child,
+    // which can report a collapsed width before layout settles.
+    const mc=document.getElementById('mainContent');
+    let avail=0;
+    if(mc){avail=mc.clientWidth||mc.getBoundingClientRect().width||0;}
+    if(!avail){avail=cols.clientWidth||cols.getBoundingClientRect().width||0;}
+    if(!avail){avail=window.innerWidth||0;}
+    // Subtract the content's own horizontal padding (~varies) so we judge the
+    // true usable inner width.
+    // Threshold 560px to fit week + side comfortably.
     let SIDE_W, GAP;
     if(avail>=1000){SIDE_W=340;GAP=32;}
     else if(avail>=760){SIDE_W=300;GAP=22;}
     else {SIDE_W=260;GAP=16;}
     if(avail>=560){
-      // Side by side
       cols.style.display='flex';
       cols.style.flexDirection='row';
       cols.style.alignItems='flex-start';
@@ -915,7 +926,6 @@ function applyTrackerColumns(){
       side.style.position='sticky';
       side.style.top='8px';
     } else {
-      // Stacked — side panel (info+reminders) on top
       cols.style.display='flex';
       cols.style.flexDirection='column';
       cols.style.gap='0';
@@ -924,18 +934,18 @@ function applyTrackerColumns(){
       side.style.margin='0 0 12px';side.style.position='static';
     }
     const dbg=document.getElementById('widthDebug');
-    if(dbg)dbg.textContent='layout width: '+Math.round(avail)+'px · '+(avail>=560?'2 columns':'stacked');
+    if(dbg)dbg.textContent='content: '+Math.round(avail)+'px · window: '+(window.innerWidth||'?')+'px · '+(avail>=560?'2 columns':'stacked');
   }catch(e){/* layout is best-effort */}
 }
-// Re-apply on rotate/resize, with a couple of delayed retries so it catches
-// the final layout after the browser settles (some tablets report width late).
-window.addEventListener('resize',()=>{try{applyTrackerColumns();}catch(e){}});
+// Re-apply on rotate/resize, with delayed retries so it catches the final
+// layout after the browser settles (some tablets report width late).
+window.addEventListener('resize',()=>{[0,150,400].forEach(ms=>setTimeout(()=>{try{applyTrackerColumns();}catch(e){}},ms));});
 window.addEventListener('orientationchange',()=>{[150,400,800].forEach(ms=>setTimeout(()=>{try{applyTrackerColumns();}catch(e){}},ms));});
 
 function rTracker(){
   const ph=PHASES[S.activePhase],wks=weeksInPhase(S.activeCage,S.activePhase),weeks=getWeekDates(S.weekOffset);
   const wS=weeks[0].date,wE=weeks[6].date,isCur=S.weekOffset===0;
-  // Phase 2 loading: first 7 DAYS from the phase start = Ornisol Sel E daily (applied per-day below).
+  // Phase 2 loading: first 7 DAYS from the phase start = Sel-E daily (applied per-day below).
   // After day 7, the normal post-loading schedule (.s2) applies. Banner reflects current status.
   const hasLoading = (S.activePhase===2 && ph.s2);
   let loadingStatus='none'; // 'loading' | 'post' | 'notstarted'
@@ -1009,11 +1019,11 @@ function rTracker(){
     const dToday=wks!==null?daysSinceStartForDate(S.activeCage,fmtDate(today()),S.activePhase):null;
     if(loadingStatus==='loading'){
       const left=7-(dToday||0);
-      act+=`<div class="alert warn" style="margin:0 0 12px">⚡ LOADING — Ornisol Sel E daily · day ${(dToday||0)+1} of 7 (${left} day${left===1?'':'s'} left)</div>`;
+      act+=`<div class="alert warn" style="margin:0 0 12px">⚡ LOADING — Sel-E daily · day ${(dToday||0)+1} of 7 (${left} day${left===1?'':'s'} left)</div>`;
     } else if(loadingStatus==='post'){
-      act+=`<div class="alert" style="margin:0 0 12px;background:color-mix(in srgb,var(--cur) 12%,transparent);border:1px solid color-mix(in srgb,var(--cur) 30%,transparent);color:var(--cur)">✓ POST-LOADING — Ornisol ~2×/week + Calcium+D3 before first egg</div>`;
+      act+=`<div class="alert" style="margin:0 0 12px;background:color-mix(in srgb,var(--cur) 12%,transparent);border:1px solid color-mix(in srgb,var(--cur) 30%,transparent);color:var(--cur)">✓ POST-LOADING — Sel-E 2×/week (fertility). Calcium via Belvimin + cuttlebone free-choice</div>`;
     } else {
-      act+=`<div class="alert warn" style="margin:0 0 12px">⚡ Press ▶ to start — then Ornisol Sel E runs daily for 7 days</div>`;
+      act+=`<div class="alert warn" style="margin:0 0 12px">⚡ Press ▶ to start — then Sel-E runs daily for 7 days (fertility loading)</div>`;
     }
     if(wks!==null){
       const eggDate=getEggDate(S.activeCage);
@@ -1141,11 +1151,11 @@ function rTracker(){
       }
     }
     let sc=dayBaseSched[name];
-    // Per-day loading override: if this date is within the first 7 days of the phase, force Ornisol.
+    // Per-day loading override: if this date is within the first 7 days of the phase, force Sel-E.
     if(hasLoading){
       const dd=daysSinceStartForDate(S.activeCage,dateStr,S.activePhase);
       if(dd!==null && dd>=0 && dd<7){
-        sc={...sc, wt:'Ornisol Sel E: Vit E + Selenium (loading day '+(dd+1)+'/7). Flush at 12hr'};
+        sc={...sc, wt:'Sel-E: Vit E + Selenium loading (day '+(dd+1)+'/7 — fertility conditioning). Flush at 12hr'};
       }
     }
     // Show Prep: mark the actual show day, and clarify Friday travel-prep only applies in real show week
@@ -1852,9 +1862,9 @@ function rClutch(){
   if(!clutches.length)h+=`<div class="empty"><div class="ei">🥚</div>No clutch recorded yet.</div>`;
   clutches.forEach((cl,ci)=>{
     h+=`<div class="clutch-card"><div class="clutch-hdr"><span class="clutch-title">Clutch #${ci+1} — ${cl.started}</span>
-    <button onclick="delClutch(${ci})" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px">✕</button></div>
+    <button onclick="delClutch(${ci})" style="background:color-mix(in srgb,var(--danger) 12%,transparent);border:1px solid color-mix(in srgb,var(--danger) 35%,transparent);border-radius:7px;color:var(--danger);cursor:pointer;font-size:11px;font-family:'DM Mono',monospace;padding:5px 10px;display:flex;align-items:center;gap:5px">🗑 Delete</button></div>
     <div class="clutch-body">
-    <div class="egg-grid-hdr"><span>#</span><span>LAY DATE</span><span>STATUS</span><span>EXP HATCH</span><span></span></div>`;
+    <div class="egg-grid-hdr"><span>#</span><span>LAY DATE</span><span>STATUS</span><span>HATCH</span><span></span></div>`;
     cl.eggs.forEach((egg,ei)=>{
       // Expected hatch shows as soon as a lay date is entered (lay + 18 days),
       // greyed for pending, coloured once fertile/hatched, struck-through if clear/dead.
@@ -2007,12 +2017,19 @@ function rChop(){
 
   let h='';
 
-  // ── Platform C Soft Food Calculator ──────────────────────────────
-  // Given grams of veg chop, calculates eggfood and dry rusk to add.
-  // Ratios based on exhibition breeder consensus:
-  //   Eggfood: 40% of chop weight  (protein enrichment)
-  //   Rusk (dry): 25% of chop weight (dry added to frozen chop, absorbs moisture as it thaws)
-  // User enters chop weight, gets eggfood + rusk amounts instantly.
+  // ── NEW SIMPLIFIED FEEDING NOTE ──
+  h+=`<div style="background:color-mix(in srgb,var(--cur) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--cur) 25%,transparent);border-radius:12px;padding:14px 16px;margin-bottom:16px">
+    <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--cur);letter-spacing:2px;margin-bottom:8px">🥕 SIMPLIFIED FEEDING — CURRENT PLAN</div>
+    <div style="font-size:12px;color:var(--text);line-height:1.6">
+    The daily soft food is now <b>eggfood-based</b>, not frozen chop:<br>
+    • <b>Breeding / Egg Laying:</b> Eggfood + <b>grated fresh carrot</b> + Breedmax — fresh veg 3 days/wk (Sat/Mon/Wed)<br>
+    • <b>Chick Rearing:</b> Eggfood + grated carrot + Breedmax — fresh veg <b>daily</b> (chicks grow on moist food)<br>
+    • <b>Rest / Incubation / Molt / Young / Show:</b> <b>Dry eggfood only</b> — no fresh veg needed<br>
+    <span style="color:var(--muted);font-size:11px">Grated carrot needs no peeling or cooking. Serve fresh, remove after a few hours in heat. The full frozen-chop calculator below is kept for reference if you return to batch chop.</span>
+    </div>
+  </div>`;
+
+  // ── Platform C Soft Food Calculator (reference — for batch frozen chop) ──
   const savedChopG=ls.get('av|chop_calc_g')||'';
   h+=`<div style="margin-top:18px"></div>
   <div class="sec-title">PLATFORM C MIX CALCULATOR</div>
@@ -2256,7 +2273,9 @@ function rStock(){
 function rQC(){
   return`<div class="sec-title">DAILY QUALITY CHECKS</div>
   ${[['🤏','TEXTURE SQUEEZE AUDIT','Every morning squeeze Platform C. If damp residue stays on hand, add dry eggfood until it crumbles completely.'],
-    ['⏰','12-HOUR EXTRACTION RULE','Supplemented water fonts (Muta-Vit, Multivitamins, Calcium, Ornisol Sel E) degrade rapidly. Empty and scrub at 5:00 PM.'],
+    ['⏰','12-HOUR EXTRACTION RULE','Supplemented water fonts (Sel-E, Muta-Vit, Calcium) degrade rapidly. Empty and scrub at 5:00 PM.'],
+    ['🧪','NO SUPPLEMENT STACKING','Never run two vitamin water additives on the same day. Sel-E alone on its days. Muta-Vit is moult/show ONLY — never during breeding (it stacks vitamin A/D/E and harms fertility). Skip the generic multivitamin during breeding — Sel-E + eggfood + Breedmax cover it.'],
+    ['🥚','FERTILITY PRIORITY','For breeding, Sel-E (Vit E + Selenium) is the key additive — 2×/week on its own days. Protein condition comes from eggfood + Breedmax. Calcium stays free-choice (Belvimin + cuttlebone). Do NOT increase Sel-E past 2×/week — selenium is toxic in excess.'],
     ['🌱','SPROUT HYGIENE PROTOCOL','Flash-boil sprouts 30–60 seconds after sprouting. Never feed sprouts with sour smell or sticky surface residue.']
   ].map(([ic,t,d])=>`<div class="qc-card"><span class="qc-icon">${ic}</span><div><div class="qc-title">${t}</div><div class="qc-desc">${d}</div></div></div>`).join('')}
   <div class="prep-table"><div class="prep-hdr">MONTHLY PLATFORM C PREP — 4 PAIRS</div>
